@@ -1,0 +1,134 @@
+{
+  "base": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",
+  "watchlist_blob": "5d8d0021561b154ea4ec7a306ced0276219c4547",
+  "ports": [
+    {
+      "port": "mimalloc",
+      "master": "3.6.1",
+      "upstream": "v3.7.1"
+    },
+    {
+      "port": "proxy",
+      "master": "4.1.0",
+      "upstream": "4.1.0"
+    },
+    {
+      "port": "pybind11",
+      "master": "3.1.0",
+      "upstream": "v3.1.0"
+    },
+    {
+      "port": "boost",
+      "master": "1.92.0",
+      "upstream": "1.92.0"
+    },
+    {
+      "port": "ggml",
+      "master": "1.0.0",
+      "upstream": "v1.1.1"
+    },
+    {
+      "port": "llama-cpp",
+      "master": "1.0.0",
+      "upstream": "v1.1.0"
+    },
+    {
+      "port": "magic-enum",
+      "master": "0.9.8",
+      "upstream": "v0.10.0"
+    },
+    {
+      "port": "yalantinglibs",
+      "master": "0.6.1",
+      "upstream": "0.6.1"
+    },
+    {
+      "port": "tbb",
+      "master": "2023.2.0",
+      "upstream": "v2023.2.0"
+    },
+    {
+      "port": "catch2",
+      "master": "3.16.1",
+      "upstream": "v3.16.1"
+    },
+    {
+      "port": "glaze",
+      "master": "9.1.0",
+      "upstream": "v9.1.0"
+    },
+    {
+      "port": "highfive",
+      "master": "3.3.0",
+      "upstream": "v3.3.0"
+    },
+    {
+      "port": "nanobind",
+      "master": "3.1.0",
+      "upstream": "v3.1.0 (stable tag)"
+    },
+    {
+      "port": "spdlog",
+      "master": "1.17.0",
+      "upstream": "v1.17.0"
+    },
+    {
+      "port": "cudnn-frontend",
+      "master": "1.33.0",
+      "upstream": "v1.33.0"
+    },
+    {
+      "port": "dlpack",
+      "master": "1.4",
+      "upstream": "v1.4"
+    },
+    {
+      "port": "fmt",
+      "master": "12.2.1",
+      "upstream": "12.2.1"
+    },
+    {
+      "port": "llvm",
+      "master": "23.1.6",
+      "upstream": "llvmorg-23.1.6"
+    },
+    {
+      "port": "nanopb",
+      "master": "0.4.9.2",
+      "upstream": "nanopb-0.4.9.3"
+    }
+  ],
+  "covered": {
+    "mimalloc": "https://github.com/microsoft/vcpkg/pull/55300",
+    "magic-enum": "https://github.com/microsoft/vcpkg/pull/55311"
+  },
+  "validated": [
+    {
+      "port": "ggml",
+      "branch": "port-update/ggml-1.1.1",
+      "test": "Debian 13 x86_64 GCC 14.2 x64-linux, default features Debug/Release install + release consumer passed",
+      "consumer": "CMake ggml::ggml tensor allocation and length check",
+      "publication": "Upstream create PR returned GitHub 403 Resource not accessible by integration; recheck open PRs/master before retrying."
+    },
+    {
+      "port": "nanopb",
+      "branch": "port-update/nanopb-0.4.9.3",
+      "test": "Debian 13 x86_64 GCC 14.2 x64-linux, default features Debug/Release install + release consumer passed",
+      "consumer": "C consumer encoded 150 into bytes 96 01 (hex)",
+      "publication": "Upstream create PR returned GitHub 403 Resource not accessible by integration; recheck open PRs/master before retrying."
+    }
+  ],
+  "awaiting_confirmation": {
+    "llama-cpp": {
+      "target": "1.1.0",
+      "patch": "port-watch-runs/2026-11-29/llama-cpp-1.1.0.patch",
+      "attempts": [
+        "Updated release and SHA512, regenerated database",
+        "Dropped fix-msvc-x86-ctz64.diff after verifying upstream includes fix",
+        "x64-linux default build against master ggml 1.0.0 failed in delta-net-base.cpp: ggml_gated_delta_net_ext is undeclared. Verified ggml 1.1.1 installed header declares it."
+      ],
+      "question": "等 ggml 1.1.1 进入 master，再提高 llama-cpp 的 ggml 依赖下限并重新构建，是否同意？",
+      "resume": "Explicit port-specific user confirmation required, then recheck master and PRs."
+    }
+  }
+}
