@@ -108,7 +108,7 @@
       "branch": "port-update/ggml-1.1.1",
       "test": "Debian 13 x86_64 GCC 14.2 x64-linux, default features Debug/Release install + release consumer passed",
       "consumer": "CMake ggml::ggml tensor allocation and length check",
-      "publication": "Upstream create PR returned GitHub 403 Resource not accessible by integration; recheck open PRs/master before retrying."
+      "publication": "Retain branch as input to paired update with llama-cpp; publish only after joint validation, in one PR."
     },
     {
       "port": "nanopb",
@@ -118,17 +118,23 @@
       "publication": "Upstream create PR returned GitHub 403 Resource not accessible by integration; recheck open PRs/master before retrying."
     }
   ],
-  "awaiting_confirmation": {
-    "llama-cpp": {
-      "target": "1.1.0",
-      "patch": "port-watch-runs/2026-11-29/llama-cpp-1.1.0.patch",
-      "attempts": [
-        "Updated release and SHA512, regenerated database",
-        "Dropped fix-msvc-x86-ctz64.diff after verifying upstream includes fix",
-        "x64-linux default build against master ggml 1.0.0 failed in delta-net-base.cpp: ggml_gated_delta_net_ext is undeclared. Verified ggml 1.1.1 installed header declares it."
-      ],
-      "question": "等 ggml 1.1.1 进入 master，再提高 llama-cpp 的 ggml 依赖下限并重新构建，是否同意？",
-      "resume": "Explicit port-specific user confirmation required, then recheck master and PRs."
-    }
+  "awaiting_confirmation": {},
+  "paired_update": {
+    "ports": [
+      "ggml",
+      "llama-cpp"
+    ],
+    "rule": "ggml 与 llama-cpp 是绑定更新组。任一项有新版时，复查两者的稳定版本、依赖对应关系、master 和已有 PR。在同一分支更新两个 port、校验值和版本数据库，使用更新后的 ggml 构建并验证 llama-cpp，两者均验证成功后提交同一个 PR。版本号可以不同。缺少兼容的稳定版本、配对不明确或验证失败时，整组暂缓，记录原因，继续处理其他 port。",
+    "status": "pending_joint_validation",
+    "targets": {
+      "ggml": "1.1.1",
+      "llama-cpp": "1.1.0"
+    },
+    "patch": "port-watch-runs/2026-11-29/llama-cpp-1.1.0.patch",
+    "previous_attempts": [
+      "Updated release and SHA512, regenerated database",
+      "Dropped fix-msvc-x86-ctz64.diff after verifying upstream includes fix",
+      "x64-linux default build against master ggml 1.0.0 failed in delta-net-base.cpp: ggml_gated_delta_net_ext is undeclared. Verified ggml 1.1.1 installed header declares it."
+    ]
   }
 }
