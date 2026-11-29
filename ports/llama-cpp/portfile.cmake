@@ -2,13 +2,12 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO ggml-org/llama.cpp
     REF v${VERSION}
-    SHA512 d5e204e7983280001e4fba1c4cba2d6b82eca3a628867dcf9c3ff3333fff93d2d416535edeb4baad546979967d0b04c9b35d9728e0ab200d49d832b137cc4a56
+    SHA512 7b249fdb698467f19cd08d806631eff20aa9958c83ac5c96a6b90af8612edd77b9fb260a19024de4aae7c77af4be9a631112180719572be6158f003701b17ded
     HEAD_REF master
     PATCHES
         cmake-config.diff
         pkgconfig.diff
         unvendor.diff
-        fix-msvc-x86-ctz64.diff
 )
 file(REMOVE_RECURSE "${SOURCE_PATH}/ggml/include" "${SOURCE_PATH}/ggml/src")
 file(REMOVE_RECURSE
