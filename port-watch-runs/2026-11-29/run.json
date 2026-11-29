@@ -148,5 +148,22 @@
     "target": "microsoft/vcpkg:master",
     "error": "GitHub returned 403 Resource not accessible by integration for both create PR requests. Both branches are on miyanyan/vcpkg.",
     "next": "After PR access is available, recheck master and open PRs before publishing."
+  },
+  "latest_recheck": {
+    "checked_at": "2026-11-29T13:12:48.335Z",
+    "master": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",
+    "watchlist_count": 19,
+    "stable_matches": 14,
+    "covered": [
+      "mimalloc",
+      "magic-enum"
+    ],
+    "source_notes": {
+      "boost": "Excluded 1.93.0.beta1; stable release 1.92.0.",
+      "nanobind": "Latest stable upstream git tag v3.1.0."
+    },
+    "pair": "Previously jointly tested commit 52e97b2fbf5131452ce8e4afb341e802d74e273d, behind master by 0. Reused recorded build results.",
+    "nanopb": "Verified branch head 0db5068051ff1b36ee36fa11f87e746dbdac5d20, behind master by 0. Reran installed-library varint consumer successfully.",
+    "publication": "Both cross-fork PR creation requests returned HTTP 403 Resource not accessible by integration. No new PR. No active verified GitHub CLI login in this workspace."
   }
 }
