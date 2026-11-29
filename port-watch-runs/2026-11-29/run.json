@@ -108,7 +108,7 @@
       "branch": "port-update/ggml-1.1.1",
       "test": "Debian 13 x86_64 GCC 14.2 x64-linux, default features Debug/Release install + release consumer passed",
       "consumer": "CMake ggml::ggml tensor allocation and length check",
-      "publication": "Retain branch as input to paired update with llama-cpp; publish only after joint validation, in one PR."
+      "publication": "Superseded by validated paired branch; see paired_update."
     },
     {
       "port": "nanopb",
@@ -125,7 +125,7 @@
       "llama-cpp"
     ],
     "rule": "ggml 与 llama-cpp 是绑定更新组。任一项有新版时，复查两者的稳定版本、依赖对应关系、master 和已有 PR。在同一分支更新两个 port、校验值和版本数据库，使用更新后的 ggml 构建并验证 llama-cpp，两者均验证成功后提交同一个 PR。版本号可以不同。缺少兼容的稳定版本、配对不明确或验证失败时，整组暂缓，记录原因，继续处理其他 port。",
-    "status": "pending_joint_validation",
+    "status": "validated_waiting_for_pr_access",
     "targets": {
       "ggml": "1.1.1",
       "llama-cpp": "1.1.0"
@@ -135,6 +135,18 @@
       "Updated release and SHA512, regenerated database",
       "Dropped fix-msvc-x86-ctz64.diff after verifying upstream includes fix",
       "x64-linux default build against master ggml 1.0.0 failed in delta-net-base.cpp: ggml_gated_delta_net_ext is undeclared. Verified ggml 1.1.1 installed header declares it."
-    ]
+    ],
+    "branch": "port-update/ggml-1.1.1-llama-cpp-1.1.0",
+    "commit": "52e97b2fbf",
+    "validation": "Debian 13 x86_64, GCC 14.2.0, x64-linux default features: both packages installed in Debug and Release; LLAMA_USE_SYSTEM_GGML=ON with ggml_DIR pointing to installed ggml. CMake consumer initialized llama backend, allocated and checked 8-element tensor and ran successfully in both configurations. llama.cpp v1.1.0 declares ggml 1.1.1; port minimum updated. vcpkg x-add-version --all completed with no further changes."
+  },
+  "publication_block": {
+    "branches": [
+      "port-update/ggml-1.1.1-llama-cpp-1.1.0",
+      "port-update/nanopb-0.4.9.3"
+    ],
+    "target": "microsoft/vcpkg:master",
+    "error": "GitHub returned 403 Resource not accessible by integration for both create PR requests. Both branches are on miyanyan/vcpkg.",
+    "next": "After PR access is available, recheck master and open PRs before publishing."
   }
 }
