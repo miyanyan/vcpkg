@@ -1,0 +1,164 @@
+{
+  "base": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",
+  "watchlist_blob": "5d8d0021561b154ea4ec7a306ced0276219c4547",
+  "ports": [
+    {
+      "port": "mimalloc",
+      "master": "3.6.1",
+      "upstream": "v3.7.1"
+    },
+    {
+      "port": "proxy",
+      "master": "4.1.0",
+      "upstream": "4.1.0"
+    },
+    {
+      "port": "pybind11",
+      "master": "3.1.0",
+      "upstream": "v3.1.0"
+    },
+    {
+      "port": "boost",
+      "master": "1.92.0",
+      "upstream": "boost-1.92.0 (excluded boost-1.93.0.beta1)"
+    },
+    {
+      "port": "ggml",
+      "master": "1.0.0",
+      "upstream": "v1.1.1"
+    },
+    {
+      "port": "llama-cpp",
+      "master": "1.0.0",
+      "upstream": "v1.1.0"
+    },
+    {
+      "port": "magic-enum",
+      "master": "0.9.8",
+      "upstream": "v0.10.0"
+    },
+    {
+      "port": "yalantinglibs",
+      "master": "0.6.1",
+      "upstream": "0.6.1"
+    },
+    {
+      "port": "tbb",
+      "master": "2023.2.0",
+      "upstream": "v2023.2.0"
+    },
+    {
+      "port": "catch2",
+      "master": "3.16.1",
+      "upstream": "v3.16.1"
+    },
+    {
+      "port": "glaze",
+      "master": "9.1.0",
+      "upstream": "v9.1.0"
+    },
+    {
+      "port": "highfive",
+      "master": "3.3.0",
+      "upstream": "v3.3.0"
+    },
+    {
+      "port": "nanobind",
+      "master": "3.1.0",
+      "upstream": "3.1.0 (tag)"
+    },
+    {
+      "port": "spdlog",
+      "master": "1.17.0",
+      "upstream": "v1.17.0"
+    },
+    {
+      "port": "cudnn-frontend",
+      "master": "1.33.0",
+      "upstream": "v1.33.0"
+    },
+    {
+      "port": "dlpack",
+      "master": "1.4",
+      "upstream": "v1.4"
+    },
+    {
+      "port": "fmt",
+      "master": "12.2.1",
+      "upstream": "12.2.1"
+    },
+    {
+      "port": "llvm",
+      "master": "23.1.6",
+      "upstream": "llvmorg-23.1.6"
+    },
+    {
+      "port": "nanopb",
+      "master": "0.4.9.2",
+      "upstream": "nanopb-0.4.9.3"
+    }
+  ],
+  "covered": {
+    "mimalloc": "https://github.com/microsoft/vcpkg/pull/55300",
+    "magic-enum": "https://github.com/microsoft/vcpkg/pull/55311",
+    "nanopb": "https://github.com/microsoft/vcpkg/pull/55373"
+  },
+  "validated": [
+    {
+      "port": "ggml",
+      "branch": "port-update/ggml-1.1.1",
+      "test": "Debian 13 x86_64 GCC 14.2 x64-linux, default features Debug/Release install + release consumer passed",
+      "consumer": "CMake ggml::ggml tensor allocation and length check",
+      "publication": "Superseded by validated paired branch; see paired_update."
+    },
+    {
+      "port": "nanopb",
+      "branch": "port-update/nanopb-0.4.9.3",
+      "test": "Debian 13 x86_64 GCC 14.2 x64-linux, default features Debug/Release install + release consumer passed",
+      "consumer": "C consumer encoded 150 into bytes 96 01 (hex)",
+      "publication": "Covered by open PR #55373."
+    }
+  ],
+  "awaiting_confirmation": {},
+  "paired_update": {
+    "ports": [
+      "ggml",
+      "llama-cpp"
+    ],
+    "rule": "ggml 与 llama-cpp 是绑定更新组。任一项有新版时，复查两者的稳定版本、依赖对应关系、master 和已有 PR。在同一分支更新两个 port、校验值和版本数据库，使用更新后的 ggml 构建并验证 llama-cpp，两者均验证成功后提交同一个 PR。版本号可以不同。缺少兼容的稳定版本、配对不明确或验证失败时，整组暂缓，记录原因，继续处理其他 port。",
+    "status": "validated_waiting_for_pr_access",
+    "targets": {
+      "ggml": "1.1.1",
+      "llama-cpp": "1.1.0"
+    },
+    "patch": "port-watch-runs/2026-11-29/llama-cpp-1.1.0.patch",
+    "previous_attempts": [
+      "Updated release and SHA512, regenerated database",
+      "Dropped fix-msvc-x86-ctz64.diff after verifying upstream includes fix",
+      "x64-linux default build against master ggml 1.0.0 failed in delta-net-base.cpp: ggml_gated_delta_net_ext is undeclared. Verified ggml 1.1.1 installed header declares it."
+    ],
+    "branch": "port-update/ggml-1.1.1-llama-cpp-1.1.0",
+    "commit": "52e97b2fbf",
+    "validation": "Debian 13 x86_64, GCC 14.2.0, x64-linux default features: both packages installed in Debug and Release; LLAMA_USE_SYSTEM_GGML=ON with ggml_DIR pointing to installed ggml. CMake consumer initialized llama backend, allocated and checked 8-element tensor and ran successfully in both configurations. llama.cpp v1.1.0 declares ggml 1.1.1; port minimum updated. vcpkg x-add-version --all completed with no further changes."
+  },
+  "publication_block": {
+    "branches": [
+      "port-update/ggml-1.1.1-llama-cpp-1.1.0"
+    ],
+    "target": "microsoft/vcpkg:master",
+    "error": "Creation of the paired PR returned HTTP 403 Resource not accessible by integration.",
+    "next": "After PR access is available, recheck master and open PRs before publishing."
+  },
+  "latest_recheck": {
+    "date": "2026-11-30",
+    "master": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",
+    "stable_matches": 14,
+    "open_prs": {
+      "mimalloc": "https://github.com/microsoft/vcpkg/pull/55300",
+      "magic-enum": "https://github.com/microsoft/vcpkg/pull/55311",
+      "nanopb": "https://github.com/microsoft/vcpkg/pull/55373"
+    },
+    "new_prs": [],
+    "build": "Reused verified paired commit 52e97b2fbf5131452ce8e4afb341e802d74e273d on the same master. Rechecked upstream llama.cpp v1.1.0 ggml version 1.1.1. No rebuild."
+  }
+}
