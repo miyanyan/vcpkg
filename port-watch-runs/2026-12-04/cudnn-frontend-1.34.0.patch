@@ -1,0 +1,113 @@
+diff --git a/ports/cudnn-frontend/fix-dependencies.patch b/ports/cudnn-frontend/fix-dependencies.patch
+index 75f598d8b5..ea6b6616b6 100644
+--- a/ports/cudnn-frontend/fix-dependencies.patch
++++ b/ports/cudnn-frontend/fix-dependencies.patch
+@@ -1,31 +1,31 @@
+ diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 0dd1a58..c601976 100644
++index 40a3d05..bb01746 100644
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+-@@ -47,11 +47,9 @@ target_include_directories(
+- 
+- # Find the cuda compiler
+- find_package(CUDAToolkit REQUIRED)
+-+find_package(CUDNN REQUIRED)
+- 
+--target_include_directories(
+--    cudnn_frontend INTERFACE
+--    ${CUDAToolkit_INCLUDE_DIRS}
+--)
+-+target_link_libraries(cudnn_frontend INTERFACE CUDA::toolkit CUDA::cudart CUDA::nvrtc CuDNN::CuDNN)
+- 
+- target_compile_features(cudnn_frontend INTERFACE cxx_std_17)
+- 
++@@ -48,11 +48,9 @@ target_include_directories(
++ 
++ # Find the cuda compiler
++ find_package(CUDAToolkit REQUIRED)
+++find_package(CUDNN REQUIRED)
++ 
++-target_include_directories(
++-    cudnn_frontend INTERFACE
++-    ${CUDAToolkit_INCLUDE_DIRS}
++-)
+++target_link_libraries(cudnn_frontend INTERFACE CUDA::toolkit CUDA::cudart CUDA::nvrtc CuDNN::CuDNN)
++ 
++ target_compile_features(cudnn_frontend INTERFACE cxx_std_17)
++ 
+ diff --git a/cudnn_frontend-config.cmake.in b/cudnn_frontend-config.cmake.in
+-index 2f63670..cd913ce 100644
++index c2bfbee..9de9b89 100644
+ --- a/cudnn_frontend-config.cmake.in
+ +++ b/cudnn_frontend-config.cmake.in
+ @@ -3,4 +3,8 @@
+- 
+- @PACKAGE_INIT@
+- 
+-+include(CMakeFindDependencyMacro)
+-+find_dependency(CUDAToolkit)
+-+find_dependency(CUDNN)
+-+
+- include(${CMAKE_CURRENT_LIST_DIR}/cudnn_frontend-targets.cmake)
++ 
++ @PACKAGE_INIT@
++ 
+++include(CMakeFindDependencyMacro)
+++find_dependency(CUDAToolkit)
+++find_dependency(CUDNN)
+++
++ include(${CMAKE_CURRENT_LIST_DIR}/cudnn_frontend-targets.cmake)
+diff --git a/ports/cudnn-frontend/portfile.cmake b/ports/cudnn-frontend/portfile.cmake
+index cfebedd774..9fe4639833 100644
+--- a/ports/cudnn-frontend/portfile.cmake
++++ b/ports/cudnn-frontend/portfile.cmake
+@@ -4,7 +4,7 @@ vcpkg_from_github(
+     OUT_SOURCE_PATH SOURCE_PATH
+     REPO NVIDIA/cudnn-frontend
+     REF "v${VERSION}"
+-    SHA512 c34eb98dd6f58348c06d602295201a516100a8f035487649281683e1bd1506df2fb1e693e2f063d98e8d4fe48afeeceb6f73685b875fd1c8ca7ee51fef78d36f
++    SHA512 9906f625fc49e0df1e491e61eb8f8898b729fba80eebfc2b47ddc9fbf9fdc3a53ac769941332802dfbc8509134f0bbc9dafebc6f854b82a7d4a4d7ac38c12fc4
+     HEAD_REF main
+     PATCHES
+         fix-dependencies.patch
+diff --git a/ports/cudnn-frontend/vcpkg.json b/ports/cudnn-frontend/vcpkg.json
+index e027df7c52..88c0ab8948 100644
+--- a/ports/cudnn-frontend/vcpkg.json
++++ b/ports/cudnn-frontend/vcpkg.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "cudnn-frontend",
+-  "version-semver": "1.33.0",
++  "version-semver": "1.34.0",
+   "description": "cudnn_frontend provides a c++ wrapper for the cudnn backend API and samples on how to use it",
+   "homepage": "https://github.com/NVIDIA/cudnn-frontend",
+   "license": "Apache-2.0 AND MIT",
+diff --git a/versions/baseline.json b/versions/baseline.json
+index b94365a2b9..d54c30d6fa 100644
+--- a/versions/baseline.json
++++ b/versions/baseline.json
+@@ -2337,7 +2337,7 @@
+       "port-version": 17
+     },
+     "cudnn-frontend": {
+-      "baseline": "1.33.0",
++      "baseline": "1.34.0",
+       "port-version": 0
+     },
+     "cunit": {
+diff --git a/versions/c-/cudnn-frontend.json b/versions/c-/cudnn-frontend.json
+index b201dd2729..cbc1d525ed 100644
+--- a/versions/c-/cudnn-frontend.json
++++ b/versions/c-/cudnn-frontend.json
+@@ -1,5 +1,10 @@
+ {
+   "versions": [
++    {
++      "git-tree": "329d25020ab82ffb9712494a8f60bac15a078cb0",
++      "version-semver": "1.34.0",
++      "port-version": 0
++    },
+     {
+       "git-tree": "a439adf61477a6296e2facd12053fb57a85ae32a",
+       "version-semver": "1.33.0",

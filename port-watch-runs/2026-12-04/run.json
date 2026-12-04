@@ -1,0 +1,145 @@
+{
+  "base": "e847a87ca2cf996c461f2c9d58f7ed0c53872649",
+  "watchlist_blob": "5d8d0021561b154ea4ec7a306ced0276219c4547",
+  "ports": [
+    {
+      "port": "mimalloc",
+      "master": "3.6.1",
+      "upstream": "v3.7.2"
+    },
+    {
+      "port": "proxy",
+      "master": "4.1.0",
+      "upstream": "4.1.0"
+    },
+    {
+      "port": "pybind11",
+      "master": "3.1.0",
+      "upstream": "v3.1.0"
+    },
+    {
+      "port": "boost",
+      "master": "1.92.0",
+      "upstream": "boost-1.92.0"
+    },
+    {
+      "port": "ggml",
+      "master": "1.0.0",
+      "upstream": "v1.2.0"
+    },
+    {
+      "port": "llama-cpp",
+      "master": "1.0.0",
+      "upstream": "v1.1.1"
+    },
+    {
+      "port": "magic-enum",
+      "master": "0.10.0",
+      "upstream": "v0.10.0"
+    },
+    {
+      "port": "yalantinglibs",
+      "master": "0.6.1",
+      "upstream": "0.6.1"
+    },
+    {
+      "port": "tbb",
+      "master": "2023.2.0",
+      "upstream": "v2023.2.0"
+    },
+    {
+      "port": "catch2",
+      "master": "3.16.1",
+      "upstream": "v3.16.1"
+    },
+    {
+      "port": "glaze",
+      "master": "9.1.0",
+      "upstream": "v9.1.0"
+    },
+    {
+      "port": "highfive",
+      "master": "3.3.0",
+      "upstream": "v3.3.0"
+    },
+    {
+      "port": "nanobind",
+      "master": "3.1.0",
+      "upstream": "3.1.0"
+    },
+    {
+      "port": "spdlog",
+      "master": "1.17.0",
+      "upstream": "v1.17.0"
+    },
+    {
+      "port": "cudnn-frontend",
+      "master": "1.33.0",
+      "upstream": "v1.34.0"
+    },
+    {
+      "port": "dlpack",
+      "master": "1.4",
+      "upstream": "v1.4"
+    },
+    {
+      "port": "fmt",
+      "master": "12.2.1",
+      "upstream": "12.2.1"
+    },
+    {
+      "port": "llvm",
+      "master": "23.1.7",
+      "upstream": "llvmorg-23.1.7"
+    },
+    {
+      "port": "nanopb",
+      "master": "0.4.9.3",
+      "upstream": "nanopb-0.4.9.3"
+    }
+  ],
+  "covered": {},
+  "awaiting_confirmation": {
+    "cudnn-frontend": {
+      "target": "1.34.0",
+      "status": "waiting for user to provide or designate a CUDA/cuDNN build environment",
+      "failure": "cuda:x64-linux: NVCC-NOTFOUND, build stopped before cudnn-frontend.",
+      "progress": "Updated manifest, SHA512 and version database. Refreshed fix-dependencies.patch and verified it applies to upstream 1.34.0. Retried install: nvcc still missing.",
+      "patch": "port-watch-runs/2026-12-04/cudnn-frontend-1.34.0.patch"
+    }
+  },
+  "new_prs": [],
+  "validated": [
+    {
+      "port": "mimalloc",
+      "branch": "port-update/mimalloc-3.7.2",
+      "commit": "178858da9d0b55011018f79fa52eef52606414c9",
+      "test": "Debian 13 x86_64 GCC 14.2.0 x64-linux default features, Debug and Release installs and CMake allocator consumers passed.",
+      "notes": "Synced master and reran Debug/Release allocator consumer; existing PR #55300 still covers only 3.7.1."
+    }
+  ],
+  "paired_update": {
+    "ports": [
+      "ggml",
+      "llama-cpp"
+    ],
+    "targets": {
+      "ggml": "1.2.0",
+      "llama-cpp": "1.1.1"
+    },
+    "branch": "port-update/ggml-1.2.0-llama-cpp-1.1.1",
+    "rule": "ggml 与 llama-cpp 是绑定更新组。任一项有新版时，复查两者的稳定版本、依赖对应关系、master 和已有 PR。在同一分支更新两个 port、校验值和版本数据库，使用更新后的 ggml 构建并验证 llama-cpp，两者均验证成功后提交同一个 PR。版本号可以不同。缺少兼容的稳定版本、配对不明确或验证失败时，整组暂缓，记录原因，继续处理其他 port。",
+    "commit": "8f3e10754a08dd7cc874e3fe4c33e3515e3badf6",
+    "status": "validated_waiting_for_pr_access",
+    "validation": "Built and installed Debug and Release with default features on Debian 13 GCC 14.2 x64-linux. llama-cpp linked against installed ggml 1.2.0, as specified by upstream v1.1.1. Backend and tensor consumer passed in both configurations."
+  },
+  "publication_block": {
+    "branches": [
+      "port-update/mimalloc-3.7.2",
+      "port-update/ggml-1.2.0-llama-cpp-1.1.1"
+    ],
+    "target": "microsoft/vcpkg:master",
+    "error": "VCPKG_PR_TOKEN authenticated gh api user as miyanyan. gh pr create returned GraphQL Resource not accessible by integration (createPullRequest).",
+    "next": "Recheck master and open PRs before publishing validated branches."
+  }
+}
