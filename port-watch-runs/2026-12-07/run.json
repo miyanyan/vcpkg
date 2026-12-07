@@ -1,0 +1,151 @@
+{
+  "base": "1d9c66f58d1222d00311679bc5e7c1ebaa44ed35",
+  "watchlist_blob": "74ee2c52c17349d34d887e2f7f860fbfb1d95b7c",
+  "ports": [
+    {
+      "port": "mimalloc",
+      "master": "3.6.1",
+      "upstream": "v3.7.2"
+    },
+    {
+      "port": "proxy",
+      "master": "4.1.0",
+      "upstream": "4.1.0"
+    },
+    {
+      "port": "pybind11",
+      "master": "3.1.0",
+      "upstream": "v3.1.0"
+    },
+    {
+      "port": "boost",
+      "master": "1.92.0",
+      "upstream": "boost-1.92.0"
+    },
+    {
+      "port": "ggml",
+      "master": "1.0.0",
+      "upstream": "v1.2.0"
+    },
+    {
+      "port": "llama-cpp",
+      "master": "1.0.0",
+      "upstream": "v1.1.1"
+    },
+    {
+      "port": "magic-enum",
+      "master": "0.10.0",
+      "upstream": "v0.10.0"
+    },
+    {
+      "port": "yalantinglibs",
+      "master": "0.6.1",
+      "upstream": "0.6.1"
+    },
+    {
+      "port": "tbb",
+      "master": "2023.2.0",
+      "upstream": "v2023.2.0"
+    },
+    {
+      "port": "catch2",
+      "master": "3.16.1",
+      "upstream": "v3.16.1"
+    },
+    {
+      "port": "glaze",
+      "master": "9.1.0",
+      "upstream": "v9.1.0"
+    },
+    {
+      "port": "highfive",
+      "master": "3.3.0",
+      "upstream": "v3.3.0"
+    },
+    {
+      "port": "nanobind",
+      "master": "3.1.0",
+      "upstream": "3.1.0"
+    },
+    {
+      "port": "spdlog",
+      "master": "1.17.0",
+      "upstream": "v1.17.0"
+    },
+    {
+      "port": "cudnn-frontend",
+      "master": "1.34.0",
+      "upstream": "v1.34.0"
+    },
+    {
+      "port": "dlpack",
+      "master": "1.4",
+      "upstream": "v1.4"
+    },
+    {
+      "port": "fmt",
+      "master": "12.2.1",
+      "upstream": "12.2.1"
+    },
+    {
+      "port": "llvm",
+      "master": "23.1.7",
+      "upstream": "llvmorg-23.1.7"
+    },
+    {
+      "port": "nanopb",
+      "master": "0.4.9.3",
+      "upstream": "nanopb-0.4.9.3"
+    },
+    {
+      "port": "gtest",
+      "master": "1.18.0",
+      "upstream": "v1.18.0"
+    },
+    {
+      "port": "benchmark",
+      "master": "1.10.0",
+      "upstream": "v1.10.0"
+    }
+  ],
+  "covered": {
+    "ggml": "https://github.com/microsoft/vcpkg/pull/55537",
+    "llama-cpp": "https://github.com/microsoft/vcpkg/pull/55537"
+  },
+  "awaiting_confirmation": {},
+  "new_prs": [],
+  "validated": [
+    {
+      "port": "mimalloc",
+      "branch": "port-update/mimalloc-3.7.2",
+      "commit": "178858da9d0b55011018f79fa52eef52606414c9",
+      "test": "Debian 13 x86_64 GCC 14.2.0 x64-linux default features, Debug and Release installs and CMake allocator consumers passed.",
+      "notes": "Original tested branch verified mergeable. Existing Debug and Release consumers rerun successfully. PR #55300 targets 3.7.1."
+    }
+  ],
+  "paired_update": {
+    "ports": [
+      "ggml",
+      "llama-cpp"
+    ],
+    "targets": {
+      "ggml": "1.2.0",
+      "llama-cpp": "1.1.1"
+    },
+    "branch": "port-update/ggml-1.2.0-llama-cpp-1.1.1",
+    "rule": "ggml 与 llama-cpp 是绑定更新组。任一项有新版时，复查两者的稳定版本、依赖对应关系、master 和已有 PR。在同一分支更新两个 port、校验值和版本数据库，使用更新后的 ggml 构建并验证 llama-cpp，两者均验证成功后提交同一个 PR。版本号可以不同。缺少兼容的稳定版本、配对不明确或验证失败时，整组暂缓，记录原因，继续处理其他 port。",
+    "commit": "8f3e10754a08dd7cc874e3fe4c33e3515e3badf6",
+    "status": "covered_by_open_pr",
+    "validation": "Built and installed Debug and Release with default features on Debian 13 GCC 14.2 x64-linux. llama-cpp linked against installed ggml 1.2.0, as specified by upstream v1.1.1. Backend and tensor consumer passed in both configurations.",
+    "pr": "https://github.com/microsoft/vcpkg/pull/55537"
+  },
+  "publication_block": {
+    "branches": [
+      "port-update/mimalloc-3.7.2"
+    ],
+    "target": "microsoft/vcpkg:master",
+    "error": "mimalloc: gh pr create returned GraphQL Resource not accessible by integration (createPullRequest). Used configured CODEX_VCPKG_PR_TOKEN as credential source.",
+    "next": "Recheck master and open PRs before publishing validated branches."
+  },
+  "recheck": "21 checked, 18 match including newly watched gtest and benchmark. cudnn-frontend hold cleared by #55525. Paired PR #55537 is open at the verified fork commit. Prior Debug/Release consumers reran successfully. No fresh build. PR #55300 still targets mimalloc 3.7.1."
+}
