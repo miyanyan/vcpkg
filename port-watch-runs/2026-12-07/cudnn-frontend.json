@@ -1,0 +1,10 @@
+{
+  "port": "cudnn-frontend",
+  "version": "1.34.0",
+  "status": "resolved_on_master",
+  "awaiting_confirmation": false,
+  "merged_pr": "https://github.com/microsoft/vcpkg/pull/55525",
+  "merged_at": "2026-12-07T03:15:44Z",
+  "local_validation": "CUDA dependency failed with NVCC-NOTFOUND. No local validation of cudnn-frontend.",
+  "next_run": "Clear the 1.34.0 hold from the December 6 report. Check future stable releases normally."
+}
