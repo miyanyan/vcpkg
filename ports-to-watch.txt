@@ -17,3 +17,5 @@ dlpack
 fmt
 llvm
 nanopb
+gtest
+benchmark
