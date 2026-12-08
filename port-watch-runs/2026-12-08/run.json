@@ -1,0 +1,177 @@
+{
+  "base": "c424a39c3297a88fd83c6c797fcc3be932afed2a",
+  "watchlist_blob": "74ee2c52c17349d34d887e2f7f860fbfb1d95b7c",
+  "ports": [
+    {
+      "port": "mimalloc",
+      "master": "3.6.1",
+      "upstream": "v3.7.2",
+      "repo": "microsoft/mimalloc"
+    },
+    {
+      "port": "proxy",
+      "master": "4.1.0",
+      "upstream": "4.1.0",
+      "repo": "ngcpp/proxy"
+    },
+    {
+      "port": "pybind11",
+      "master": "3.1.0",
+      "upstream": "v3.1.0",
+      "repo": "pybind/pybind11"
+    },
+    {
+      "port": "boost",
+      "master": "1.92.0",
+      "upstream": "boost-1.92.0",
+      "repo": "boostorg/boost"
+    },
+    {
+      "port": "ggml",
+      "master": "1.0.0",
+      "upstream": "v1.2.0",
+      "repo": "ggml-org/ggml"
+    },
+    {
+      "port": "llama-cpp",
+      "master": "1.0.0",
+      "upstream": "v1.1.1",
+      "repo": "ggml-org/llama.cpp"
+    },
+    {
+      "port": "magic-enum",
+      "master": "0.10.0",
+      "upstream": "v0.10.0",
+      "repo": "Neargye/magic_enum"
+    },
+    {
+      "port": "yalantinglibs",
+      "master": "0.6.1",
+      "upstream": "0.6.1",
+      "repo": "alibaba/yalantinglibs"
+    },
+    {
+      "port": "tbb",
+      "master": "2023.2.0",
+      "upstream": "v2023.2.0",
+      "repo": "oneapi-src/oneTBB"
+    },
+    {
+      "port": "catch2",
+      "master": "3.16.1",
+      "upstream": "v3.16.1",
+      "repo": "catchorg/Catch2"
+    },
+    {
+      "port": "glaze",
+      "master": "9.1.0",
+      "upstream": "v9.1.0",
+      "repo": "stephenberry/glaze"
+    },
+    {
+      "port": "highfive",
+      "master": "3.3.0",
+      "upstream": "v3.3.0",
+      "repo": "highfive-devs/highfive"
+    },
+    {
+      "port": "nanobind",
+      "master": "3.1.0",
+      "upstream": "3.1.0",
+      "repo": "wjakob/nanobind"
+    },
+    {
+      "port": "spdlog",
+      "master": "1.17.0",
+      "upstream": "v1.17.0",
+      "repo": "gabime/spdlog"
+    },
+    {
+      "port": "cudnn-frontend",
+      "master": "1.34.0",
+      "upstream": "v1.34.0",
+      "repo": "NVIDIA/cudnn-frontend"
+    },
+    {
+      "port": "dlpack",
+      "master": "1.4",
+      "upstream": "v1.4",
+      "repo": "dmlc/dlpack"
+    },
+    {
+      "port": "fmt",
+      "master": "12.2.1",
+      "upstream": "12.2.1",
+      "repo": "fmtlib/fmt"
+    },
+    {
+      "port": "llvm",
+      "master": "23.1.7",
+      "upstream": "llvmorg-23.1.7",
+      "repo": "llvm/llvm-project"
+    },
+    {
+      "port": "nanopb",
+      "master": "0.4.9.3",
+      "upstream": "nanopb-0.4.9.3",
+      "repo": "nanopb/nanopb"
+    },
+    {
+      "port": "gtest",
+      "master": "1.18.0",
+      "upstream": "v1.18.0",
+      "repo": "google/googletest"
+    },
+    {
+      "port": "benchmark",
+      "master": "1.10.0",
+      "upstream": "v1.10.0",
+      "repo": "google/benchmark"
+    }
+  ],
+  "covered": {
+    "ggml": "https://github.com/microsoft/vcpkg/pull/55537",
+    "llama-cpp": "https://github.com/microsoft/vcpkg/pull/55537"
+  },
+  "awaiting_confirmation": {},
+  "new_prs": [],
+  "validated": [
+    {
+      "port": "mimalloc",
+      "branch": "port-update/mimalloc-3.7.2",
+      "commit": "178858da9d0b55011018f79fa52eef52606414c9",
+      "test": "Debian 13 x86_64 GCC 14.2.0 x64-linux default features, Debug and Release installs and CMake allocator consumers passed.",
+      "notes": "Rechecked fork commit and clean merge with current master. Existing Debug and Release consumer binaries passed again. Open #55300 still changes the manifest to 3.7.1."
+    }
+  ],
+  "paired_update": {
+    "ports": [
+      "ggml",
+      "llama-cpp"
+    ],
+    "targets": {
+      "ggml": "1.2.0",
+      "llama-cpp": "1.1.1"
+    },
+    "branch": "port-update/ggml-1.2.0-llama-cpp-1.1.1",
+    "rule": "ggml 与 llama-cpp 是绑定更新组。任一项有新版时，复查两者的稳定版本、依赖对应关系、master 和已有 PR。在同一分支更新两个 port、校验值和版本数据库，使用更新后的 ggml 构建并验证 llama-cpp，两者均验证成功后提交同一个 PR。版本号可以不同。缺少兼容的稳定版本、配对不明确或验证失败时，整组暂缓，记录原因，继续处理其他 port。",
+    "commit": "1cc444637eb32ed12fd5d8e7ee21d01cd644ded3",
+    "status": "covered_by_open_pr",
+    "validation": "Built and installed Debug and Release with default features on Debian 13 GCC 14.2 x64-linux. llama-cpp linked against installed ggml 1.2.0, as specified by upstream v1.1.1. Backend and tensor consumer passed in both configurations.",
+    "pr": "https://github.com/microsoft/vcpkg/pull/55537"
+  },
+  "publication_block": {
+    "branches": [
+      "port-update/mimalloc-3.7.2"
+    ],
+    "target": "microsoft/vcpkg:master",
+    "error": "mimalloc: gh pr create returned GraphQL Resource not accessible by integration (createPullRequest). Used configured CODEX_VCPKG_PR_TOKEN as credential source.",
+    "next": "Recheck master and open PRs before publishing validated branches."
+  },
+  "recheck": "21 checked. 18 match, ggml and llama-cpp covered by open #55537. No fresh builds. mimalloc PR creation failed with the GitHub GraphQL integration permission error. No new user decisions.",
+  "skipped_prereleases": {
+    "boost": [
+      "boost-1.93.0.beta1"
+    ]
+  }
+}
