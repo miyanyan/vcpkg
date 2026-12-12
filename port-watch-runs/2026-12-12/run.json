@@ -1,0 +1,153 @@
+{
+  "base": "db20020a4860fff83f4345c0f67f24eba553b7d7",
+  "watchlist_blob": "74ee2c52c17349d34d887e2f7f860fbfb1d95b7c",
+  "ports": [
+    {
+      "port": "mimalloc",
+      "master": "3.6.1",
+      "upstream": "v3.7.2",
+      "repo": "microsoft/mimalloc"
+    },
+    {
+      "port": "proxy",
+      "master": "4.1.0",
+      "upstream": "4.1.0",
+      "repo": "ngcpp/proxy"
+    },
+    {
+      "port": "pybind11",
+      "master": "3.1.0",
+      "upstream": "v3.1.0",
+      "repo": "pybind/pybind11"
+    },
+    {
+      "port": "boost",
+      "master": "1.92.0",
+      "upstream": "boost-1.93.0",
+      "repo": "boostorg/boost"
+    },
+    {
+      "port": "ggml",
+      "master": "1.2.0",
+      "upstream": "v1.2.0",
+      "repo": "ggml-org/ggml"
+    },
+    {
+      "port": "llama-cpp",
+      "master": "1.1.1",
+      "upstream": "v1.1.1",
+      "repo": "ggml-org/llama.cpp"
+    },
+    {
+      "port": "magic-enum",
+      "master": "0.10.0",
+      "upstream": "v0.10.0",
+      "repo": "Neargye/magic_enum"
+    },
+    {
+      "port": "yalantinglibs",
+      "master": "0.6.1",
+      "upstream": "0.6.1",
+      "repo": "alibaba/yalantinglibs"
+    },
+    {
+      "port": "tbb",
+      "master": "2023.2.0",
+      "upstream": "v2023.2.0",
+      "repo": "oneapi-src/oneTBB"
+    },
+    {
+      "port": "catch2",
+      "master": "3.16.1",
+      "upstream": "v3.16.1",
+      "repo": "catchorg/Catch2"
+    },
+    {
+      "port": "glaze",
+      "master": "9.1.0",
+      "upstream": "v9.1.0",
+      "repo": "stephenberry/glaze"
+    },
+    {
+      "port": "highfive",
+      "master": "3.3.0",
+      "upstream": "v3.3.0",
+      "repo": "highfive-devs/highfive"
+    },
+    {
+      "port": "nanobind",
+      "master": "3.1.0",
+      "upstream": "v3.1.0",
+      "repo": "wjakob/nanobind"
+    },
+    {
+      "port": "spdlog",
+      "master": "1.17.0",
+      "upstream": "v1.17.0",
+      "repo": "gabime/spdlog"
+    },
+    {
+      "port": "cudnn-frontend",
+      "master": "1.35.0",
+      "upstream": "1.35.1",
+      "repo": "NVIDIA/cudnn-frontend"
+    },
+    {
+      "port": "dlpack",
+      "master": "1.4",
+      "upstream": "v1.4",
+      "repo": "dmlc/dlpack"
+    },
+    {
+      "port": "fmt",
+      "master": "12.2.1",
+      "upstream": "12.2.1",
+      "repo": "fmtlib/fmt"
+    },
+    {
+      "port": "llvm",
+      "master": "23.1.7",
+      "upstream": "llvmorg-23.1.7",
+      "repo": "llvm/llvm-project"
+    },
+    {
+      "port": "nanopb",
+      "master": "0.4.9.3",
+      "upstream": "nanopb-0.4.9.3",
+      "repo": "nanopb/nanopb"
+    },
+    {
+      "port": "gtest",
+      "master": "1.18.0",
+      "upstream": "v1.18.0",
+      "repo": "google/googletest"
+    },
+    {
+      "port": "benchmark",
+      "master": "1.10.0",
+      "upstream": "v1.10.0",
+      "repo": "google/benchmark"
+    }
+  ],
+  "covered": {
+    "mimalloc": "https://github.com/microsoft/vcpkg/pull/55632"
+  },
+  "new_prs": [],
+  "awaiting_confirmation": {
+    "boost": {
+      "version": "1.93.0",
+      "branch": null,
+      "reason": "Official .gitmodules adds int128 vs 1.92.0. No boost-int128 port on master. Multi-port generation requires dependency and platform review. No build attempted.",
+      "question": "是否将 Boost 1.93.0 作为独立的多端口升级处理，包含 int128 并逐项审查依赖和平台条件？"
+    },
+    "cudnn-frontend": {
+      "version": "1.35.1",
+      "branch": "port-update/cudnn-frontend-1.35.1",
+      "pushed": false,
+      "patch": "cudnn-frontend-1.35.1.patch",
+      "attempts": "Official tag 1.35.1 without v. Updated REF, SHA512, manifest and version database. format-manifest and diff --check passed. vcpkg install cudnn-frontend:x64-linux failed in cuda with NVCC-NOTFOUND. No consumer validation. Separate git apply --check of fix-dependencies.patch failed on LF sources, passed with --ignore-space-change. Recheck patch line endings.",
+      "question": "是否在此云环境具备 CUDA Toolkit、nvcc 和 cuDNN 后复验补丁、安装和使用？"
+    }
+  },
+  "recheck": "18 match including ggml and llama-cpp, 1 covered, 2 require explicit user decision and recheck before resuming."
+}

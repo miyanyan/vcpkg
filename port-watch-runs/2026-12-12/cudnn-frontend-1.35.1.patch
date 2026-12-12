@@ -1,0 +1,55 @@
+diff --git a/ports/cudnn-frontend/portfile.cmake b/ports/cudnn-frontend/portfile.cmake
+index 478f3e8108..47f08d1ccd 100644
+--- a/ports/cudnn-frontend/portfile.cmake
++++ b/ports/cudnn-frontend/portfile.cmake
+@@ -3,8 +3,8 @@ set(VCPKG_BUILD_TYPE release) # header only, INTERFACE library
+ vcpkg_from_github(
+     OUT_SOURCE_PATH SOURCE_PATH
+     REPO NVIDIA/cudnn-frontend
+-    REF "v${VERSION}"
+-    SHA512 e2036d058a858f5cf44ec2fda7895da6fca8c18c28c1cd93702cbb449a58200a3128eff5819421c84cef02409cbe31359c479dfd592dc1e3391c9bb63b4ce277
++    REF "${VERSION}"
++    SHA512 731253d96d7e3d147a13bb2edb61fb5e3c807e1a04cdce171da481f8bc720e3a9c23283b4154c1b9775d1f81483e492c5e3e42df4a5bb7f019f4698bbfb017b4
+     HEAD_REF main
+     PATCHES
+         fix-dependencies.patch
+diff --git a/ports/cudnn-frontend/vcpkg.json b/ports/cudnn-frontend/vcpkg.json
+index d5e756d3a2..ee6d7a50f7 100644
+--- a/ports/cudnn-frontend/vcpkg.json
++++ b/ports/cudnn-frontend/vcpkg.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "cudnn-frontend",
+-  "version-semver": "1.35.0",
++  "version-semver": "1.35.1",
+   "description": "cudnn_frontend provides a c++ wrapper for the cudnn backend API and samples on how to use it",
+   "homepage": "https://github.com/NVIDIA/cudnn-frontend",
+   "license": "Apache-2.0 AND MIT",
+diff --git a/versions/baseline.json b/versions/baseline.json
+index 244a26f269..f2ca17d206 100644
+--- a/versions/baseline.json
++++ b/versions/baseline.json
+@@ -2341,7 +2341,7 @@
+       "port-version": 17
+     },
+     "cudnn-frontend": {
+-      "baseline": "1.35.0",
++      "baseline": "1.35.1",
+       "port-version": 0
+     },
+     "cunit": {
+diff --git a/versions/c-/cudnn-frontend.json b/versions/c-/cudnn-frontend.json
+index 493e6e30a8..c4258d89ba 100644
+--- a/versions/c-/cudnn-frontend.json
++++ b/versions/c-/cudnn-frontend.json
+@@ -1,5 +1,10 @@
+ {
+   "versions": [
++    {
++      "git-tree": "1278116dd18023e0042dc066cb745b32b843c6fd",
++      "version-semver": "1.35.1",
++      "port-version": 0
++    },
+     {
+       "git-tree": "da9bd625ed54b37f05a685defbcf6fd08383b96b",
+       "version-semver": "1.35.0",
