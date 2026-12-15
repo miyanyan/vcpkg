@@ -1,0 +1,147 @@
+{
+  "base": "4c3c271350022492292f2353fab73a8d3b00ed31",
+  "watchlist_blob": "74ee2c52c17349d34d887e2f7f860fbfb1d95b7c",
+  "ports": [
+    {
+      "port": "mimalloc",
+      "master": "3.6.1",
+      "upstream": "v3.7.2",
+      "repo": "microsoft/mimalloc"
+    },
+    {
+      "port": "proxy",
+      "master": "4.1.0",
+      "upstream": "4.1.0",
+      "repo": "ngcpp/proxy"
+    },
+    {
+      "port": "pybind11",
+      "master": "3.1.0",
+      "upstream": "v3.1.0",
+      "repo": "pybind/pybind11"
+    },
+    {
+      "port": "boost",
+      "master": "1.92.0",
+      "upstream": "boost-1.93.0",
+      "repo": "boostorg/boost"
+    },
+    {
+      "port": "ggml",
+      "master": "1.2.0",
+      "upstream": "v1.2.0",
+      "repo": "ggml-org/ggml"
+    },
+    {
+      "port": "llama-cpp",
+      "master": "1.1.1",
+      "upstream": "v1.1.1",
+      "repo": "ggml-org/llama.cpp"
+    },
+    {
+      "port": "magic-enum",
+      "master": "0.10.0",
+      "upstream": "v0.10.0",
+      "repo": "Neargye/magic_enum"
+    },
+    {
+      "port": "yalantinglibs",
+      "master": "0.6.1",
+      "upstream": "0.6.1",
+      "repo": "alibaba/yalantinglibs"
+    },
+    {
+      "port": "tbb",
+      "master": "2023.2.0",
+      "upstream": "v2023.2.0",
+      "repo": "oneapi-src/oneTBB"
+    },
+    {
+      "port": "catch2",
+      "master": "3.16.1",
+      "upstream": "v3.16.1",
+      "repo": "catchorg/Catch2"
+    },
+    {
+      "port": "glaze",
+      "master": "9.1.0",
+      "upstream": "v9.1.0",
+      "repo": "stephenberry/glaze"
+    },
+    {
+      "port": "highfive",
+      "master": "3.3.0",
+      "upstream": "v3.3.0",
+      "repo": "highfive-devs/highfive"
+    },
+    {
+      "port": "nanobind",
+      "master": "3.1.0",
+      "upstream": "v3.1.0",
+      "repo": "wjakob/nanobind"
+    },
+    {
+      "port": "spdlog",
+      "master": "1.17.0",
+      "upstream": "v1.17.0",
+      "repo": "gabime/spdlog"
+    },
+    {
+      "port": "cudnn-frontend",
+      "master": "1.35.1",
+      "upstream": "1.35.1",
+      "repo": "NVIDIA/cudnn-frontend"
+    },
+    {
+      "port": "dlpack",
+      "master": "1.4",
+      "upstream": "v1.4",
+      "repo": "dmlc/dlpack"
+    },
+    {
+      "port": "fmt",
+      "master": "12.2.1",
+      "upstream": "12.2.1",
+      "repo": "fmtlib/fmt"
+    },
+    {
+      "port": "llvm",
+      "master": "23.1.7",
+      "upstream": "llvmorg-23.1.8",
+      "repo": "llvm/llvm-project"
+    },
+    {
+      "port": "nanopb",
+      "master": "0.4.9.3",
+      "upstream": "nanopb-0.4.9.3",
+      "repo": "nanopb/nanopb"
+    },
+    {
+      "port": "gtest",
+      "master": "1.18.0",
+      "upstream": "v1.18.0",
+      "repo": "google/googletest"
+    },
+    {
+      "port": "benchmark",
+      "master": "1.10.0",
+      "upstream": "v1.10.0",
+      "repo": "google/benchmark"
+    }
+  ],
+  "covered": {
+    "boost": "https://github.com/microsoft/vcpkg/pull/55688",
+    "mimalloc": "https://github.com/microsoft/vcpkg/pull/55632",
+    "llvm": "https://github.com/microsoft/vcpkg/pull/55748"
+  },
+  "new_prs": [],
+  "awaiting_confirmation": {},
+  "recheck": "19 match including cudnn-frontend. Boost, mimalloc and LLVM covered by open PRs. No pending decisions.",
+  "skipped_duplicate": {
+    "port": "llvm",
+    "version": "23.1.8",
+    "branch": "port-update/llvm-23.1.8",
+    "pushed": false,
+    "attempts": "Updated SHA512, manifest and database. Formatting, diff check, 10 patches and configure passed. Stopped core,target-x86 x64-linux-release build when new PR #55748 appeared with identical port files at edb64b6543ce560268db94075547b342d66ad532. Installation and consumer not verified."
+  }
+}
