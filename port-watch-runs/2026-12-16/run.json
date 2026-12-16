@@ -149,8 +149,19 @@
       "patch": "pair.patch",
       "attempts": "llama.cpp v1.2.0 ggml/CMakeLists.txt specifies 1.3.0. Updated SHA512s, versions, minimum ggml and databases. format-manifest, x-add-version --all and diff --check passed. vcpkg install ggml:x64-linux llama-cpp:x64-linux failed applying ggml cmake-config.diff. No install or consumer verification.",
       "reason": "git apply --check also failed on ggml pkgconfig.diff and vulkan-shaders-gen.diff and llama-cpp unvendor.diff. New Shaderc build and link logic relies on GGML_LIB_DIR. mtmd now uses Wuffs instead of stb, no wuffs port on master.",
-      "question": "是否单独处理 Shaderc 和 Wuffs 依赖适配，或等待上游 PR？收到明确回复并复查前跳过两项。"
+      "question": "用户要求先提交 Wuffs 0.3.6。该版没有 llama.cpp 1.2.0 使用的 Wuffs 0.4.0-alpha.12 的 stb 兼容接口，未获预发布版例外授权。继续暂停绑定组，待确认兼容方案并复查。"
     }
   },
-  "recheck": "17 match including LLVM, Boost and mimalloc covered by open PRs. Paired upgrade paused."
+  "recheck": "17 match including LLVM, Boost and mimalloc covered by open PRs. Paired upgrade paused.",
+  "publication_block": {
+    "port": "wuffs",
+    "version": "0.3.6",
+    "branch": "port-update/wuffs-0.3.6",
+    "commit": "f9899b557f490d7d1effedc35ca62ad190cef8e7",
+    "target": "microsoft/vcpkg:master",
+    "tests": "Debian 13 x64-linux GCC 14.2 C99 CRC32 passed -O0 -g and -O2 -DNDEBUG. Version tree verified.",
+    "body": "wuffs-pr.md",
+    "error": "GitHub createPullRequest and REST POST pulls rejected with Resource not accessible by integration (403). Branch pushed, no PR created.",
+    "next": "Confirm PR permissions and recheck master and all PRs before retrying."
+  }
 }
