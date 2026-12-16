@@ -1,0 +1,111 @@
+diff --git a/ports/ggml/portfile.cmake b/ports/ggml/portfile.cmake
+index 76236a573b..2c0345d149 100644
+--- a/ports/ggml/portfile.cmake
++++ b/ports/ggml/portfile.cmake
+@@ -7,7 +7,7 @@ vcpkg_from_github(
+     OUT_SOURCE_PATH SOURCE_PATH
+     REPO ggml-org/ggml
+     REF v${VERSION}
+-    SHA512 39a1c100b138ad34c4a7b2b38a3ca5e68877072555b5b663693b53aa10a4abc2889625143d16ada24cb5f8b69ccafa377aa8f7b0b443725c782d46f4a690631b
++    SHA512 cf1f9734a45567683de6620eff59ed230ba39c67bbb1e51891bb913b33240d4ad5703a5d9bc2d34ba2df6467bbfab2503e41f4fe69d3243bd2026390c42c5273
+     HEAD_REF master
+     PATCHES
+         cmake-config.diff
+diff --git a/ports/ggml/vcpkg.json b/ports/ggml/vcpkg.json
+index 3f3e49a921..5c5b086759 100644
+--- a/ports/ggml/vcpkg.json
++++ b/ports/ggml/vcpkg.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "ggml",
+-  "version": "1.2.0",
++  "version": "1.3.0",
+   "description": "Tensor library for machine learning",
+   "homepage": "https://github.com/ggml-org/ggml",
+   "license": "MIT",
+diff --git a/ports/llama-cpp/portfile.cmake b/ports/llama-cpp/portfile.cmake
+index 69ef4e2c35..b98aa9cb43 100644
+--- a/ports/llama-cpp/portfile.cmake
++++ b/ports/llama-cpp/portfile.cmake
+@@ -2,7 +2,7 @@ vcpkg_from_github(
+     OUT_SOURCE_PATH SOURCE_PATH
+     REPO ggml-org/llama.cpp
+     REF v${VERSION}
+-    SHA512 8baf194b077be0606f45fd1cda1c7ced49c74d37a937f6a408987ae0720702840ea25ca25cbeb6ed1ad58425309c6c217b682754ce9346c63a8698debaa86e2c
++    SHA512 90e9f994d3f545b3958eb86dd1b90b99f24eb43465d8c1e469f07fa7c01de3dd80f564e25e42393f5c035aa71c05e2ab6651610e7e8060e167908e1fd2c95ac4
+     HEAD_REF master
+     PATCHES
+         cmake-config.diff
+diff --git a/ports/llama-cpp/vcpkg.json b/ports/llama-cpp/vcpkg.json
+index df118eeb4a..0335faf992 100644
+--- a/ports/llama-cpp/vcpkg.json
++++ b/ports/llama-cpp/vcpkg.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "llama-cpp",
+-  "version-semver": "1.1.1",
++  "version-semver": "1.2.0",
+   "description": "LLM inference in C/C++",
+   "homepage": "https://github.com/ggml-org/llama.cpp",
+   "license": "MIT AND Unlicense",
+@@ -11,7 +11,7 @@
+     },
+     {
+       "name": "ggml",
+-      "version>=": "1.2.0"
++      "version>=": "1.3.0"
+     },
+     "nlohmann-json",
+     {
+diff --git a/versions/baseline.json b/versions/baseline.json
+index d3b1bff6b2..a577b7b23f 100644
+--- a/versions/baseline.json
++++ b/versions/baseline.json
+@@ -3473,7 +3473,7 @@
+       "port-version": 0
+     },
+     "ggml": {
+-      "baseline": "1.2.0",
++      "baseline": "1.3.0",
+       "port-version": 0
+     },
+     "ghc-filesystem": {
+@@ -6357,7 +6357,7 @@
+       "port-version": 0
+     },
+     "llama-cpp": {
+-      "baseline": "1.1.1",
++      "baseline": "1.2.0",
+       "port-version": 0
+     },
+     "llfio": {
+diff --git a/versions/g-/ggml.json b/versions/g-/ggml.json
+index b96d8d56c6..8c38f84034 100644
+--- a/versions/g-/ggml.json
++++ b/versions/g-/ggml.json
+@@ -1,5 +1,10 @@
+ {
+   "versions": [
++    {
++      "git-tree": "713753f448a5228386bfacc41572e626aa4f1532",
++      "version": "1.3.0",
++      "port-version": 0
++    },
+     {
+       "git-tree": "aae49411e7277db5c0845a6f38835d5593526188",
+       "version": "1.2.0",
+diff --git a/versions/l-/llama-cpp.json b/versions/l-/llama-cpp.json
+index 77782dfd09..266fdcd97c 100644
+--- a/versions/l-/llama-cpp.json
++++ b/versions/l-/llama-cpp.json
+@@ -1,5 +1,10 @@
+ {
+   "versions": [
++    {
++      "git-tree": "b7ed6839ff881663660e5da8863a30a8373e2d52",
++      "version-semver": "1.2.0",
++      "port-version": 0
++    },
+     {
+       "git-tree": "013df4e5d91d8c5ee8613bade2108ebaabc70096",
+       "version-semver": "1.1.1",
