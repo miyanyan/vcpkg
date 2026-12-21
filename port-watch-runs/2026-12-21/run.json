@@ -1,0 +1,156 @@
+{
+  "base": "5e414067b97f3bf65f33057b407bc51e56abf413",
+  "watchlist_blob": "74ee2c52c17349d34d887e2f7f860fbfb1d95b7c",
+  "ports": [
+    {
+      "port": "mimalloc",
+      "master": "3.6.1",
+      "upstream": "v3.7.2",
+      "repo": "microsoft/mimalloc"
+    },
+    {
+      "port": "proxy",
+      "master": "4.1.0",
+      "upstream": "4.1.0",
+      "repo": "ngcpp/proxy"
+    },
+    {
+      "port": "pybind11",
+      "master": "3.1.0",
+      "upstream": "v3.1.0",
+      "repo": "pybind/pybind11"
+    },
+    {
+      "port": "boost",
+      "master": "1.92.0",
+      "upstream": "boost-1.93.0",
+      "repo": "boostorg/boost"
+    },
+    {
+      "port": "ggml",
+      "master": "1.2.0",
+      "upstream": "v1.3.0",
+      "repo": "ggml-org/ggml"
+    },
+    {
+      "port": "llama-cpp",
+      "master": "1.1.1",
+      "upstream": "v1.2.0",
+      "repo": "ggml-org/llama.cpp"
+    },
+    {
+      "port": "magic-enum",
+      "master": "0.10.0",
+      "upstream": "v0.10.0",
+      "repo": "Neargye/magic_enum"
+    },
+    {
+      "port": "yalantinglibs",
+      "master": "0.6.1",
+      "upstream": "0.6.1",
+      "repo": "alibaba/yalantinglibs"
+    },
+    {
+      "port": "tbb",
+      "master": "2023.2.0",
+      "upstream": "v2023.2.0",
+      "repo": "oneapi-src/oneTBB"
+    },
+    {
+      "port": "catch2",
+      "master": "3.16.1",
+      "upstream": "v3.16.1",
+      "repo": "catchorg/Catch2"
+    },
+    {
+      "port": "glaze",
+      "master": "9.1.0",
+      "upstream": "v9.1.0",
+      "repo": "stephenberry/glaze"
+    },
+    {
+      "port": "highfive",
+      "master": "3.3.0",
+      "upstream": "v3.3.0",
+      "repo": "highfive-devs/highfive"
+    },
+    {
+      "port": "nanobind",
+      "master": "3.1.0",
+      "upstream": "v3.1.0",
+      "repo": "wjakob/nanobind"
+    },
+    {
+      "port": "spdlog",
+      "master": "1.17.0",
+      "upstream": "v1.17.0",
+      "repo": "gabime/spdlog"
+    },
+    {
+      "port": "cudnn-frontend",
+      "master": "1.35.1",
+      "upstream": "v1.35.1",
+      "repo": "NVIDIA/cudnn-frontend"
+    },
+    {
+      "port": "dlpack",
+      "master": "1.4",
+      "upstream": "v1.4",
+      "repo": "dmlc/dlpack"
+    },
+    {
+      "port": "fmt",
+      "master": "12.2.1",
+      "upstream": "12.2.1",
+      "repo": "fmtlib/fmt"
+    },
+    {
+      "port": "llvm",
+      "master": "23.1.8",
+      "upstream": "llvmorg-23.1.8",
+      "repo": "llvm/llvm-project"
+    },
+    {
+      "port": "nanopb",
+      "master": "0.4.9.3",
+      "upstream": "nanopb-0.4.9.3",
+      "repo": "nanopb/nanopb"
+    },
+    {
+      "port": "gtest",
+      "master": "1.18.0",
+      "upstream": "v1.18.0",
+      "repo": "google/googletest"
+    },
+    {
+      "port": "benchmark",
+      "master": "1.10.0",
+      "upstream": "v1.10.0",
+      "repo": "google/benchmark"
+    }
+  ],
+  "covered": {
+    "boost": "https://github.com/microsoft/vcpkg/pull/55688",
+    "mimalloc": "https://github.com/microsoft/vcpkg/pull/55632"
+  },
+  "new_prs": [],
+  "awaiting_confirmation": {
+    "ggml+llama-cpp": {
+      "ports": [
+        "ggml",
+        "llama-cpp"
+      ],
+      "targets": {
+        "ggml": "1.3.0",
+        "llama-cpp": "1.2.0"
+      },
+      "branch": "port-update/ggml-1.3.0-llama-cpp-1.2.0",
+      "pushed": false,
+      "patch": "../2026-12-16/pair.patch",
+      "attempts": "llama.cpp v1.2.0 ggml/CMakeLists.txt specifies 1.3.0. Updated SHA512s, versions, minimum ggml and databases. format-manifest, x-add-version --all and diff --check passed. vcpkg install ggml:x64-linux llama-cpp:x64-linux failed applying ggml cmake-config.diff. No install or consumer verification.",
+      "reason": "git apply --check also failed on ggml pkgconfig.diff and vulkan-shaders-gen.diff and llama-cpp unvendor.diff. New Shaderc build and link logic relies on GGML_LIB_DIR. mtmd now uses Wuffs instead of stb, Wuffs 0.3.6 now on master lacks the stb compatibility API.",
+      "question": "绑定组仍待确认 Shaderc 和 Wuffs 兼容方案。未授权预发布版。"
+    }
+  },
+  "recheck": "17 match. Verified #55632 and #55688 still open with matching manifests. No paired PR or new confirmation. No builds or new PRs."
+}
