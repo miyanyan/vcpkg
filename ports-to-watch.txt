@@ -19,3 +19,4 @@ llvm
 nanopb
 gtest
 benchmark
+tvm-ffi
